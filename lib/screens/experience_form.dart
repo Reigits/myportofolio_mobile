@@ -32,7 +32,6 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
   String _thumbnail = '';
   DateTime? _startDate;
   DateTime? _endDate;
-  bool _isOngoing = false;
   bool _isSubmitting = false;
 
   String _formatDate(DateTime date) {
@@ -94,8 +93,8 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
       category: _category,
       thumbnail: trimmedThumb.isEmpty ? null : trimmedThumb,
       startedAt: _startDate!,
-      endedAt: _isOngoing ? null : _endDate,
-      isOngoing: _isOngoing,
+      endedAt: _endDate,
+      isOngoing: _endDate == null,
     );
 
     try {
@@ -332,53 +331,48 @@ class _ExperienceFormPageState extends State<ExperienceFormPage> {
                 ),
               ),
 
-              // === Ongoing Toggle ===
-              CheckboxListTile(
-                title: const Text('Masih berlangsung (Ongoing)'),
-                value: _isOngoing,
-                controlAffinity: ListTileControlAffinity.leading,
-                onChanged: (bool? value) {
-                  setState(() {
-                    _isOngoing = value ?? false;
-                    if (_isOngoing) {
-                      _endDate = null;
-                    }
-                  });
-                },
-              ),
-
-              // === End Date ===
-              if (!_isOngoing)
-                Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: TextFormField(
-                    key: ValueKey(_endDate),
-                    initialValue: _endDate == null
-                        ? ''
-                        : _formatDate(_endDate!),
-                    readOnly: true,
-                    decoration: InputDecoration(
-                      labelText: 'Tanggal Selesai',
-                      hintText: 'Pilih tanggal selesai',
-                      suffixIcon: const Icon(Icons.calendar_today),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(5.0),
-                      ),
+              // === End Date (Optional — blank = Present) ===
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: TextFormField(
+                  key: ValueKey(_endDate),
+                  initialValue: _endDate == null ? '' : _formatDate(_endDate!),
+                  readOnly: true,
+                  decoration: InputDecoration(
+                    labelText: 'Tanggal Selesai (Opsional)',
+                    hintText: 'Kosongkan jika masih berlangsung (Present)',
+                    suffixIcon: _endDate == null
+                        ? const Icon(Icons.calendar_today)
+                        : Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              IconButton(
+                                tooltip: 'Hapus tanggal selesai (Present)',
+                                icon: const Icon(Icons.clear),
+                                onPressed: () =>
+                                    setState(() => _endDate = null),
+                              ),
+                              const Padding(
+                                padding: EdgeInsets.only(right: 12.0),
+                                child: Icon(Icons.calendar_today),
+                              ),
+                            ],
+                          ),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(5.0),
                     ),
-                    onTap: () => _selectDate(isStartDate: false),
-                    validator: (String? value) {
-                      if (_isOngoing) return null;
-                      if (_endDate == null) {
-                        return 'Tanggal selesai tidak boleh kosong!';
-                      }
-                      if (_startDate != null &&
-                          _endDate!.isBefore(_startDate!)) {
-                        return 'Tanggal selesai tidak boleh sebelum tanggal mulai!';
-                      }
-                      return null;
-                    },
                   ),
+                  onTap: () => _selectDate(isStartDate: false),
+                  validator: (String? value) {
+                    if (_endDate != null &&
+                        _startDate != null &&
+                        _endDate!.isBefore(_startDate!)) {
+                      return 'Tanggal selesai tidak boleh sebelum tanggal mulai!';
+                    }
+                    return null;
+                  },
                 ),
+              ),
 
               // === Save Button ===
               Align(
