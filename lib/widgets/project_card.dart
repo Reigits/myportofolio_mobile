@@ -1,8 +1,8 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:myportofolio_mobile/screens/menu.dart';
 import 'package:myportofolio_mobile/services/auth_state.dart';
 import 'package:myportofolio_mobile/widgets/auth_guard.dart';
-import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 class ItemCard extends StatelessWidget {
@@ -27,15 +27,19 @@ class ItemCard extends StatelessWidget {
                 content: Text("Kamu telah menekan tombol ${item.name}!"),
               ),
             );
-          if (item.name == "Tambah Proyek") {
+          if (item.name == "Lihat Proyek") {
+            context.go("/projects");
+          } else if (item.name == "Lihat Pengalaman") {
+            context.go("/experiences");
+          } else if (item.name == "Tambah Proyek") {
             final allowed = await ensureLoggedIn(context);
             if (!context.mounted || !allowed) return;
             context.go("/add-project");
-          }
-          if (item.name == "Tambah Pengalaman") {
+          } else if (item.name == "Tambah Pengalaman") {
+            final allowed = await ensureLoggedIn(context);
+            if (!context.mounted || !allowed) return;
             context.go("/add-experience");
-          }
-          if (item.name == "Logout") {
+          } else if (item.name == "Logout") {
             final authState = context.read<AuthState>();
             if (!authState.isLoggedIn) {
               ScaffoldMessenger.of(context)
