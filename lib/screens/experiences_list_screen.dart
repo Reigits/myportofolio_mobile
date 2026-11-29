@@ -154,10 +154,7 @@ class _ExperienceListScreenState extends State<ExperienceListScreen> {
                               label: Text(item.categoryLabel),
                               visualDensity: VisualDensity.compact,
                             ),
-                            Text(
-                              period,
-                              style: const TextStyle(fontSize: 12),
-                            ),
+                            Text(period, style: const TextStyle(fontSize: 12)),
                           ],
                         ),
                         const SizedBox(height: 6),
