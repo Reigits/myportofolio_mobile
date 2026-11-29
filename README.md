@@ -54,6 +54,12 @@ JSON yang dapat digunakan atau sebaliknya dari JSON menjadi objek yang rumit dan
 3. Tata letak tersebut digunakan pada formulir untuk menyusun komponen formulir tersebut menjadi terstruktur kebawah, fungsi widget pengatur jarak dan pengulir adalah untuk kenyamanan pengguna pada pengisian formulir tersebut dan agar tampilan formulir tidak terlihat berantakan.
 4. Fungsi dari GlobalKey<FormState> adalah sebagai ID unik pada masing formulir, kemudian Validator digunakan sebagai method yang mengecek apakah input dari user itu valid atau tidak, contohnya untuk nama pengalaman yang tidak boleh kosong adalah salah satu parameter validator yang digunakan. Kemudian TextInput belum cukup untuk input user karena dapat terjadi kasus yang spesifik seperti spasi atau simbol yang tidak dikenali muncul pada TextInput tersebut sehingga ada widget lain yang menyediakan sarana pemilihan opsi untuk menghindari hal yang tidak diinginkan.
 
+### Tugas 9
+1. Alasan penggunaan @JsonSerializable adalah sebagai standar yang yang bagus dalam pengintegrasian API karena melakukan Map<String, dynamic> dapat memperkenalkan masalah seperti masalah format, salah satu masalah yang dapat diatasi dengan cara ini adalah pengaturan format naming scheme seperti camelCase atau snake_case.
+2. Fungsi dari initState adalah mencegah pembuatan duplicate Future yang nantinya akan di pass ke variable lain, jika tidak maka hal ini akan membuang banyak resource internet.
+3. TokenAuthentication bersifat Stateless sementara SessionAuthentication bersifat Stateful, alasan kenapa myportofolio_mobile menggunakan TokenAuthentication karena aplikasi mobile bukan sebuah web browser, kemudian SessionAuthentication masih dipakai di backend karena web masih dapat menggunakan fitur tersebut untuk keperluan tertentu seperti admin panel dll, sementara aplikasi native mobile dapat menggukan TokenAuthentication pada API endpoint yang sama.
+4. Perang build pada CI/CD github adalah sebagai instruksi-instruksi yang harus dilakukan sistem untuk menyusun aplikasi mobile yang ingin digunakan, dan berkas *.g.dart diletakan pada .gitignore meskipun diperlukan adalah karena bisa saja developer lupa untuk mengupdate berkas model-model yang digunakan, itu sebabnya CI/CD melakukan build-runner lagi pada prosesnya, untuk mengenerate file tersebut kembali.
+
 AI DISCLOSURE:
 
 - Saya menggunakan Gemini untuk mencari tahu terkait dengan syntax-syntax css yang saya belum sepenuhnya pahami.
@@ -65,3 +71,4 @@ AI DISCLOSURE:
 - Sama seperti tugas 3, Tugas 5 ini kurang lebih mengarah pada refaktoring kode yang sudah kita tulis sebelumnya, sehingga penggunanaan GenAI Gemini digunakan untuk mempercepat proses penulisan kode yang kurang lebih sama, hal ini meliputi merubah struktur html yang awalnya Django heavy menjadi struktur AJAX yang sudah ditentukan oleh tutorial, serta generalisasi add_form yang dilakukan juga dihasilkan menggunakan penggunaan Gemini untuk mempercepat penulisan kode.
 - Tugas 6 kurang lebih merefactor kode yang sudah dibuat sebelumnya, maka saya menggunakan LLM untuk mempercepat pembaharuan dengan kode yang dikehendaki, saya juga mengetest kembali kode yang diberikan agar tidak terjadi hal yang tidak diinginkan.
 - Pada Tugas 8, saya menggunakan Gemini untuk generate code bagian Date Time Picker.
+- Pada Tugas 9, saya menggunakan Gemini untuk mengenerate kode bagian experience mengikuti susunan yang disediakan pada Tutorial 10 dan melakukan pengecekan kembali.
