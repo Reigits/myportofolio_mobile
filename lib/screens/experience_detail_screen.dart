@@ -32,9 +32,7 @@ class _ExperienceDetailScreenState extends State<ExperienceDetailScreen> {
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const Text('Hapus Experience?'),
-        content: Text(
-          'Yakin ingin menghapus "${widget.experience.title}"?',
-        ),
+        content: Text('Yakin ingin menghapus "${widget.experience.title}"?'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialogContext, false),
@@ -83,7 +81,9 @@ class _ExperienceDetailScreenState extends State<ExperienceDetailScreen> {
           ..hideCurrentSnackBar()
           ..showSnackBar(
             SnackBar(
-              content: Text('Gagal menghapus experience (HTTP ${e.statusCode}).'),
+              content: Text(
+                'Gagal menghapus experience (HTTP ${e.statusCode}).',
+              ),
             ),
           );
       }
@@ -143,9 +143,8 @@ class _ExperienceDetailScreenState extends State<ExperienceDetailScreen> {
             ],
             Text(
               exp.title,
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
+              style: Theme.of(context).textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             Wrap(
